@@ -134,4 +134,58 @@ export class LinkedList {
     result += "null";
     return result;
   }
+
+  insertAt(index, ...values) {
+    const currentSize = this.size();
+
+    if (index < 0 || index > currentSize) {
+      throw new RangeError("Index out of bounds");
+    }
+
+    if (values.length === 0) {
+      return;
+    }
+
+    const chainHead = new Node(values[0]);
+    let chainTail = chainHead;
+
+    for (let i = 1; i < values.length; i += 1) {
+      chainTail.nextNode = new Node(values[i]);
+      chainTail = chainTail.nextNode;
+    }
+
+    if (index === 0) {
+      chainTail.nextNode = this.headNode;
+      this.headNode = chainHead;
+      return;
+    }
+
+    let prev = this.headNode;
+    for (let i = 0; i < index - 1; i += 1) {
+      prev = prev.nextNode;
+    }
+
+    chainTail.nextNode = prev.nextNode;
+    prev.nextNode = chainHead;
+  }
+
+  removeAt(index) {
+    const currentSize = this.size();
+
+    if (index < 0 || index >= currentSize) {
+      throw new RangeError("Index out of bounds");
+    }
+
+    if (index === 0) {
+      this.headNode = this.headNode.nextNode;
+      return;
+    }
+
+    let prev = this.headNode;
+    for (let i = 0; i < index - 1; i += 1) {
+      prev = prev.nextNode;
+    }
+
+    prev.nextNode = prev.nextNode.nextNode;
+  }
 }
